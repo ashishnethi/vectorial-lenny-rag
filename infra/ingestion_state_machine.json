@@ -1,0 +1,26 @@
+{
+  "Comment": "Lenny Ingestion Pipeline - YouTube + LinkedIn to Qdrant",
+  "StartAt": "YouTubeIngestion",
+  "States": {
+    "YouTubeIngestion": {
+      "Type": "Task",
+      "Resource": "arn:aws:lambda:REGION:ACCOUNT_ID:function:youtube_ingest",
+      "Next": "LinkedInIngestion"
+    },
+    "LinkedInIngestion": {
+      "Type": "Task",
+      "Resource": "arn:aws:lambda:REGION:ACCOUNT_ID:function:linkedin_ingest",
+      "Next": "CleanAndChunk"
+    },
+    "CleanAndChunk": {
+      "Type": "Task",
+      "Resource": "arn:aws:lambda:REGION:ACCOUNT_ID:function:clean_and_chunk",
+      "Next": "EmbedAndUpsert"
+    },
+    "EmbedAndUpsert": {
+      "Type": "Task",
+      "Resource": "arn:aws:lambda:REGION:ACCOUNT_ID:function:embed_and_upsert",
+      "End": true
+    }
+  }
+}
